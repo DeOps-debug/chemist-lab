@@ -178,6 +178,15 @@ fun ElementInfo(e:Element) {
             Text(AtomicStructure.configuration(e.z), fontSize=12.sp)
             Text("Электронные оболочки: ${AtomicStructure.shellDistribution(e.z).joinToString(" · ")}")
             Text("Изотопы: у элемента могут существовать разные числа нейтронов; здесь показан один ориентировочный нуклид.")
+            PeriodicData.selected[e.symbol]?.let { data ->
+                Text("Известные изотопы (массовое число):",fontWeight=FontWeight.Bold)
+                data.commonIsotopes.forEach { isotope ->
+                    Text("• ${e.symbol}-${isotope.massNumber}: нейтронов ${isotope.massNumber-e.z}; "+(isotope.abundancePercent?.let { "распространённость ${it}%" } ?: "распространённость не указана")+"; "+if(isotope.stable) "стабилен" else "радиоактивен/стабильность не подтверждена"),fontSize=11.sp)
+                }
+                Text("Степени окисления: ${data.oxidationStates}",fontSize=12.sp)
+                Text("Справочная конфигурация: ${data.electronConfiguration}",fontSize=12.sp)
+                if(data.caveat.isNotBlank()) Text(data.caveat,fontSize=11.sp,color=Color.LightGray)
+            }
         }
     }
 }
