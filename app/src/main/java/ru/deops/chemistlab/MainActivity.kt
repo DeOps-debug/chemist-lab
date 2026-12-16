@@ -147,14 +147,16 @@ fun ChemistApp(context: Context) {
                         }
                     }
                     3 -> {
-                        AtomBuilderScreen(nucleusProtons,nucleusNeutrons,cloudElectrons,
-                            { nucleusProtons=it },{ nucleusNeutrons=it },{ cloudElectrons=it },{
-                                val item=elements.firstOrNull { it.z==nucleusProtons }
-                                journal.add(0,Experiment((item?.symbol ?: "Z"+nucleusProtons)+"-"+(nucleusProtons+nucleusNeutrons),
-                                    "Модель атома: "+nucleusProtons+" протонов, "+nucleusNeutrons+" нейтронов, "+cloudElectrons+" электронов. Заряд "+(nucleusProtons-cloudElectrons)+".",
-                                    "Существование и стабильность такого нуклида не проверены."))
-                                persistJournal()
-                            })
+                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                            AtomBuilderScreen(nucleusProtons,nucleusNeutrons,cloudElectrons,
+                                { nucleusProtons=it },{ nucleusNeutrons=it },{ cloudElectrons=it },{
+                                    val item=elements.firstOrNull { it.z==nucleusProtons }
+                                    journal.add(0,Experiment((item?.symbol ?: "Z"+nucleusProtons)+"-"+(nucleusProtons+nucleusNeutrons),
+                                        "Модель атома: "+nucleusProtons+" протонов, "+nucleusNeutrons+" нейтронов, "+cloudElectrons+" электронов. Заряд "+(nucleusProtons-cloudElectrons)+".",
+                                        "Существование и стабильность такого нуклида не проверены."))
+                                    persistJournal()
+                                })
+                        }
                     }
                     4 -> {
                         EquationBalanceScreen()
