@@ -40,8 +40,8 @@ fun MoleculeCompositionSketch(composition: Map<String, Int>) {
         "Fe" to Color(0xFFB87955)
     )
     val atoms = composition.toSortedMap().flatMap { (symbol, count) ->
-        List(count.coerceAtMost(12)) { symbol }
-    }
+        List(count.coerceAtMost(24)) { symbol }
+    }.take(24)
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF101D30)),
