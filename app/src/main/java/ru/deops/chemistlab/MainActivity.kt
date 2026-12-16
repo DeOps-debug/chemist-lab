@@ -86,7 +86,7 @@ fun ChemistApp(context: Context) {
     MaterialTheme(colorScheme = darkColorScheme(primary=accent, background=bg, surface=panel)) {
         Scaffold(containerColor=bg, bottomBar={
             NavigationBar(containerColor=panel) {
-                listOf("Таблица","Лаборатория","Открытия","Конструктор").forEachIndexed { i, label ->
+                listOf("Таблица","Лаборатория","Открытия","Атом","Уравнения").forEachIndexed { i, label ->
                     NavigationBarItem(selected=page==i,onClick={page=i;selected=null},icon={},label={Text(label,fontSize=11.sp)})
                 }
             }
@@ -146,7 +146,7 @@ fun ChemistApp(context: Context) {
                             }
                         }
                     }
-                    else -> {
+                    3 -> {
                         AtomBuilderScreen(nucleusProtons,nucleusNeutrons,cloudElectrons,
                             { nucleusProtons=it },{ nucleusNeutrons=it },{ cloudElectrons=it },{
                                 val item=elements.firstOrNull { it.z==nucleusProtons }
@@ -155,6 +155,9 @@ fun ChemistApp(context: Context) {
                                     "Существование и стабильность такого нуклида не проверены."))
                                 persistJournal()
                             })
+                    }
+                    else -> {
+                        EquationBalanceScreen()
                     }
                 }
             }
