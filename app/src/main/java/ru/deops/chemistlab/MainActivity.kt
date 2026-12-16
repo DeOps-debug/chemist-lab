@@ -1,6 +1,8 @@
 package ru.deops.chemistlab
 
 import android.os.Bundle
+import android.content.Context
+import android.util.Base64
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -42,17 +44,39 @@ private val elements = listOf(
 ).mapIndexed { index, row -> val p=row.split("|"); Element(index+1,p[1],p[0],p[2].toInt(),p[3]) }
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { ChemistApp() } }
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { ChemistApp(this@MainActivity) } }
 }
 
 @Composable
-fun ChemistApp() {
+fun ChemistApp(context: Context) {
     var page by remember { mutableStateOf(0) }
     var selected by remember { mutableStateOf<Element?>(null) }
     var search by remember { mutableStateOf("") }
     var left by remember { mutableStateOf(elements[0]) }
     var right by remember { mutableStateOf(elements[7]) }
-    val journal = remember { mutableStateListOf<Experiment>() }
+    val prefs = remember { context.getSharedPreferences("chemist_lab", Context.MODE_PRIVATE) }
+    val journal = remember {
+        mutableStateListOf<Experiment>().apply {
+            prefs.getString("journal", "")!!.split("\n").filter { it.isNotBlank() }.forEach { line ->
+                runCatching {
+                    val p = line.split("|")
+                    add(Experiment(
+                        String(Base64.decode(p[0], Base64.NO_WRAP), Charsets.UTF_8),
+                        String(Base64.decode(p[1], Base64.NO_WRAP), Charsets.UTF_8),
+                        String(Base64.decode(p[2], Base64.NO_WRAP), Charsets.UTF_8)
+                    ))
+                }
+            }
+        }
+    }
+    fun persistJournal() {
+        val encoded = journal.joinToString("\n") { item ->
+            listOf(item.formula, item.result, item.note).joinToString("|") {
+                Base64.encodeToString(it.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+            }
+        }
+        prefs.edit().putString("journal", encoded).apply()
+    }
     val bg = Color(0xFF0B1220)
     val panel = Color(0xFF172338)
     val accent = Color(0xFF43D9C3)
@@ -106,7 +130,7 @@ fun ChemistApp() {
                             val same=left==right
                             val text=if(same) "Выбраны два атома одного элемента. Это модель пары частиц, а не новая реакция." else "Обычная химическая смесь ${left.name} и ${right.name}. Без заданных условий нельзя утверждать, что образуется конкретное соединение."
                             val formula="${left.symbol} + ${right.symbol}"
-                            journal.add(0,Experiment(formula,text,"ИИ-анализ: требуется указать агрегатное состояние, температуру, давление и среду. Автоматического подтверждения нового элемента нет."))
+                            journal.add(0,Experiment(formula,text,"Автоматический анализ: нужны агрегатное состояние, температура, давление и среда. Результат гипотеза, не доказательство нового элемента.")); persistJournal()
                         },modifier=Modifier.fillMaxWidth()) { Text("Провести анализ ИИ") }
                         Text("Модель пока выполняет безопасный качественный анализ; численное моделирование реакций и ядерных сечений будет отдельным модулем.",fontSize=11.sp,color=Color.LightGray)
                     }
