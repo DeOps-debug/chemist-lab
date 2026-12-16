@@ -46,6 +46,7 @@ fun MolecularLabScreen(
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(result.message, color = if (result.status == LabAnalyzer.Status.INVALID_FORMULA) Color(0xFFFF8A80) else Color(0xFF43D9C3), fontWeight = FontWeight.Bold)
                     if (result.composition.isNotEmpty()) {
+                        MoleculeCompositionSketch(result.composition)
                         Text("Состав:", fontWeight = FontWeight.Bold)
                         result.composition.toSortedMap().forEach { (symbol, count) ->
                             Text("$symbol — $count атом(ов)")
