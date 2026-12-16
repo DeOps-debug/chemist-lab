@@ -17,7 +17,7 @@ fun MolecularLabScreen(
     onSave: (Experiment) -> Unit
 ) {
     var formula by remember { mutableStateOf("Ca(OH)2") }
-    var first by remember { mutableStateOf("H2 + O2") }
+    var first by remember { mutableStateOf("H2O2") }
     var second by remember { mutableStateOf("H2O") }
     var report by remember { mutableStateOf<LabAnalyzer.Report?>(null) }
     var comparison by remember { mutableStateOf<LabAnalyzer.Report?>(null) }
