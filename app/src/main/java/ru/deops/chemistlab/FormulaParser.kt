@@ -56,7 +56,19 @@ object FormulaParser {
             return result
         }
 
-        private fun safeMultiply(a: Int, b: Int): Int = try {\n            Math.multiplyExact(a, b)\n        } catch (_: ArithmeticException) {\n            throw IllegalArgumentException("Слишком большое количество атомов")\n        }\n\n        private fun safeAdd(a: Int, b: Int): Int = try {\n            Math.addExact(a, b)\n        } catch (_: ArithmeticException) {\n            throw IllegalArgumentException("Слишком большое количество атомов")\n        }\n\n        private fun number(): Int {
+        private fun safeMultiply(a: Int, b: Int): Int = try {
+            Math.multiplyExact(a, b)
+        } catch (_: ArithmeticException) {
+            throw IllegalArgumentException("Слишком большое количество атомов")
+        }
+
+        private fun safeAdd(a: Int, b: Int): Int = try {
+            Math.addExact(a, b)
+        } catch (_: ArithmeticException) {
+            throw IllegalArgumentException("Слишком большое количество атомов")
+        }
+
+        private fun number(): Int {
             val start = index
             while (index < source.length && source[index].isDigit()) index++
             if (start == index) return 1
