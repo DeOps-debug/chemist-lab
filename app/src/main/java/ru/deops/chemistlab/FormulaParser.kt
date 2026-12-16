@@ -38,6 +38,7 @@ object FormulaParser {
                     '(' -> {
                         index++
                         val inner = group(true)
+                        if (inner.isEmpty()) throw IllegalArgumentException("Пустые скобки недопустимы")
                         val multiplier = number()
                         inner.forEach { (symbol, count) -> result[symbol] = safeAdd(result[symbol] ?: 0, safeMultiply(count, multiplier)) }
                     }
