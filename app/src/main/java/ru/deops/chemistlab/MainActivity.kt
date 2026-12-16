@@ -158,6 +158,9 @@ fun ElementInfo(e:Element) {
             Text("Нейтроны: примерно ${e.neutrons} (для указанного массового числа ${e.mass})")
             Text("Массовое число модели: ${e.mass}")
             Text("Семейство: ${e.family}")
+            Text("Электронная конфигурация (приближённая):")
+            Text(AtomicStructure.configuration(e.z), fontSize=12.sp)
+            Text("Электронные оболочки: ${AtomicStructure.shellDistribution(e.z).joinToString(" · ")}")
             Text("Изотопы: у элемента могут существовать разные числа нейтронов; здесь показан один ориентировочный нуклид.")
         }
     }
