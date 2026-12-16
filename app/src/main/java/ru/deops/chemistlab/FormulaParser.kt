@@ -39,7 +39,7 @@ object FormulaParser {
                         index++
                         val inner = group(true)
                         val multiplier = number()
-                        inner.forEach { (symbol, count) -> result[symbol] = (result[symbol] ?: 0) + count * multiplier }
+                        inner.forEach { (symbol, count) -> result[symbol] = safeAdd(result[symbol] ?: 0, safeMultiply(count, multiplier)) }
                     }
                     in 'A'..'Z' -> {
                         val symbol = buildString {
@@ -47,7 +47,7 @@ object FormulaParser {
                             while (index < source.length && source[index] in 'a'..'z') append(source[index++])
                         }
                         if (elements.none { it.symbol == symbol }) throw IllegalArgumentException("Неизвестный символ элемента: $symbol")
-                        result[symbol] = (result[symbol] ?: 0) + number()
+                        result[symbol] = safeAdd(result[symbol] ?: 0, number())
                     }
                     else -> throw IllegalArgumentException("Недопустимый символ: $c")
                 }
@@ -56,7 +56,7 @@ object FormulaParser {
             return result
         }
 
-        private fun number(): Int {
+        private fun safeMultiply(a: Int, b: Int): Int = try {\n            Math.multiplyExact(a, b)\n        } catch (_: ArithmeticException) {\n            throw IllegalArgumentException("Слишком большое количество атомов")\n        }\n\n        private fun safeAdd(a: Int, b: Int): Int = try {\n            Math.addExact(a, b)\n        } catch (_: ArithmeticException) {\n            throw IllegalArgumentException("Слишком большое количество атомов")\n        }\n\n        private fun number(): Int {
             val start = index
             while (index < source.length && source[index].isDigit()) index++
             if (start == index) return 1
