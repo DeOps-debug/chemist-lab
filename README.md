@@ -29,3 +29,16 @@ GitHub Actions автоматически собирает app-debug.apk при 
 4. Добавить отдельный учебный симулятор ядерных процессов с явными ограничениями модели.
 5. Сохранять эксперименты локально между запусками.
 6. Подключать ИИ-ассистента только как аналитический слой с проверкой ответов по научной базе, а не как источник неподтверждённых «открытий».
+
+
+## Added in development
+
+- Interactive atom constructor: change proton, neutron and electron counts; calculate atomic number, mass number and ion charge; save the particle model to the local research journal.
+- Electron configuration and shell distribution helper (educational Aufbau-order approximation; known exceptions and detailed orbital physics still require a verified dataset).
+- Formula parser with nested parentheses, such as Ca(OH)2 and Al2(SO4)3.
+- Equation-side parser with coefficients and atom conservation checks; interactive screen for comparing both sides.
+- Research journal persists locally using Android SharedPreferences.
+
+## Build policy
+
+Automatic push-triggered builds are intentionally disabled during development. The Android workflow is manual-only and must not be run until the user-approved feature-complete milestone.
