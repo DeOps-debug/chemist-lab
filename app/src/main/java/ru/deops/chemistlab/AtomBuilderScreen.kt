@@ -47,8 +47,8 @@ fun ParticleCounter(label:String,value:Int,min:Int,max:Int,onChange:(Int)->Unit)
 @Composable
 fun NucleusSketch(protons: Int, neutrons: Int) {
     val total = protons + neutrons
-    val shownProtons = protons.coerceAtMost(48)
-    val shownNeutrons = (48 - shownProtons).coerceAtMost(neutrons)
+    val shownProtons = protons.coerceAtMost(24)
+    val shownNeutrons = neutrons.coerceAtMost(24)
     val particles = List(shownProtons) { true } + List(shownNeutrons) { false }
 
     Card(
