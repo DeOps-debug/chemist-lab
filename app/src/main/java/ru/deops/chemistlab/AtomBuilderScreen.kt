@@ -15,6 +15,7 @@ fun AtomBuilderScreen(protons:Int, neutrons:Int, electrons:Int, onProtons:(Int)-
     Text("Конструктор атома", fontSize=20.sp, fontWeight=FontWeight.Bold)
     Text("Изменяй количество частиц и наблюдай за элементом, изотопом и зарядом.", fontSize=12.sp, color=Color.LightGray)
     NucleusSketch(protons, neutrons)
+    AtomShellView(protons = protons, electrons = electrons)
     ParticleCounter("Протоны",protons,1,118,onProtons)
     ParticleCounter("Нейтроны",neutrons,0,180,onNeutrons)
     ParticleCounter("Электроны",electrons,0,118,onElectrons)
