@@ -29,7 +29,7 @@ object AtomicStructure {
         order.forEach { orbital ->
             if (electrons <= 0) return@forEach
             val count = minOf(electrons, orbital.capacity)
-            val principal = orbital.label.substringBefore('s').substringBefore('p').substringBefore('d').substringBefore('f').toInt()
+            val principal = orbital.label.first().digitToInt()
             shells[principal - 1] += count
             electrons -= count
         }
