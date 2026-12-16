@@ -54,6 +54,9 @@ fun ChemistApp(context: Context) {
     var search by remember { mutableStateOf("") }
     var left by remember { mutableStateOf(elements[0]) }
     var right by remember { mutableStateOf(elements[7]) }
+    var nucleusProtons by remember { mutableIntStateOf(6) }
+    var nucleusNeutrons by remember { mutableIntStateOf(6) }
+    var cloudElectrons by remember { mutableIntStateOf(6) }
     val prefs = remember { context.getSharedPreferences("chemist_lab", Context.MODE_PRIVATE) }
     val journal = remember {
         mutableStateListOf<Experiment>().apply {
@@ -83,7 +86,7 @@ fun ChemistApp(context: Context) {
     MaterialTheme(colorScheme = darkColorScheme(primary=accent, background=bg, surface=panel)) {
         Scaffold(containerColor=bg, bottomBar={
             NavigationBar(containerColor=panel) {
-                listOf("Таблица","Лаборатория","Открытия").forEachIndexed { i, label ->
+                listOf("Таблица","Лаборатория","Открытия","Конструктор").forEachIndexed { i, label ->
                     NavigationBarItem(selected=page==i,onClick={page=i;selected=null},icon={},label={Text(label,fontSize=11.sp)})
                 }
             }
@@ -134,7 +137,7 @@ fun ChemistApp(context: Context) {
                         },modifier=Modifier.fillMaxWidth()) { Text("Провести анализ ИИ") }
                         Text("Модель пока выполняет безопасный качественный анализ; численное моделирование реакций и ядерных сечений будет отдельным модулем.",fontSize=11.sp,color=Color.LightGray)
                     }
-                    else -> {
+                    2 -> {
                         Text("Журнал исследований",fontSize=20.sp,fontWeight=FontWeight.Bold)
                         if(journal.isEmpty()) Text("Пока экспериментов нет. Перейди в лабораторию и запусти первый анализ.",color=Color.LightGray)
                         journal.forEach { item ->
@@ -142,6 +145,16 @@ fun ChemistApp(context: Context) {
                                 Column(Modifier.padding(12.dp)) { Text(item.formula,color=accent,fontWeight=FontWeight.Bold);Text(item.result);Text(item.note,fontSize=11.sp,color=Color.LightGray) }
                             }
                         }
+                    }
+                    else -> {
+                        AtomBuilderScreen(nucleusProtons,nucleusNeutrons,cloudElectrons,
+                            { nucleusProtons=it },{ nucleusNeutrons=it },{ cloudElectrons=it },{
+                                val item=elements.firstOrNull { it.z==nucleusProtons }
+                                journal.add(0,Experiment((item?.symbol ?: "Z"+nucleusProtons)+"-"+(nucleusProtons+nucleusNeutrons),
+                                    "Модель атома: "+nucleusProtons+" протонов, "+nucleusNeutrons+" нейтронов, "+cloudElectrons+" электронов. Заряд "+(nucleusProtons-cloudElectrons)+".",
+                                    "Существование и стабильность такого нуклида не проверены."))
+                                persistJournal()
+                            })
                     }
                 }
             }
