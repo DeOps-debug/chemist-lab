@@ -86,7 +86,7 @@ fun ChemistApp(context: Context) {
     MaterialTheme(colorScheme = darkColorScheme(primary=accent, background=bg, surface=panel)) {
         Scaffold(containerColor=bg, bottomBar={
             NavigationBar(containerColor=panel) {
-                listOf("Таблица","Лаборатория","Открытия","Атом","Уравнения").forEachIndexed { i, label ->
+                listOf("Таблица","Лаборатория","Открытия","Атом","Уравнения","Молекулы").forEachIndexed { i, label ->
                     NavigationBarItem(selected=page==i,onClick={page=i;selected=null},icon={},label={Text(label,fontSize=11.sp)})
                 }
             }
@@ -156,8 +156,14 @@ fun ChemistApp(context: Context) {
                                 persistJournal()
                             })
                     }
-                    else -> {
+                    4 -> {
                         EquationBalanceScreen()
+                    }
+                    else -> {
+                        MolecularLabScreen(journal) { item ->
+                            journal.add(0, item)
+                            persistJournal()
+                        }
                     }
                 }
             }
