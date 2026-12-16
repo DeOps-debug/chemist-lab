@@ -1,7 +1,6 @@
 package ru.deops.chemistlab
 
 data class Isotope(val massNumber:Int,val abundancePercent:Double?,val stable:Boolean,val note:String="") {
-    val neutrons:Int get() = massNumber
 }
 
 data class ElementScientificData(
