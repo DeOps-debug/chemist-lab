@@ -43,9 +43,9 @@ object LabAnalyzer {
     /** Compares atom counts only; it does not assert that a reaction occurs. */
     fun compareCompositions(first: String, second: String): Report {
         val a = FormulaParser.parse(first.trim())
-        if (a.error != null) return analyzeFormula(first).copy(message = "Первая формула: ${a.error}")
+        if (a.error != null) return invalidComparison(first, "Первая формула: ${a.error}")
         val b = FormulaParser.parse(second.trim())
-        if (b.error != null) return analyzeFormula(second).copy(message = "Вторая формула: ${b.error}")
+        if (b.error != null) return invalidComparison(second, "Вторая формула: ${b.error}")
 
         val same = a.atoms == b.atoms
         val combined = (a.atoms.keys + b.atoms.keys).toSortedSet()
@@ -60,6 +60,16 @@ object LabAnalyzer {
             listOf("Сравниваются только количества атомов.", "Не учитываются заряды, энергия, условия реакции и кинетика.")
         )
     }
+
+    private fun invalidComparison(formula: String, message: String) = Report(
+        Status.INVALID_FORMULA,
+        formula,
+        0,
+        0,
+        emptyMap(),
+        message,
+        listOf("Исправь обе формулы и повтори сравнение.", "Сравниваются только количества атомов, а не возможность реакции.")
+    )
 
     /** Finds journal entries with exactly the same parsed elemental composition. */
     fun findCompositionMatches(formula: String, journal: List<Experiment>): List<Experiment> {
