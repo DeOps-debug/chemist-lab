@@ -76,6 +76,8 @@ object LabAnalyzer {
         val target = FormulaParser.parse(formula.trim())
         if (target.error != null) return emptyList()
         return journal.filter { item ->
+            // Comparison records contain two formulas separated by ⇄, not one parseable formula.
+            if (item.formula.contains(" ⇄ ")) return@filter false
             val candidate = FormulaParser.parse(item.formula.trim())
             candidate.error == null && candidate.atoms == target.atoms
         }
